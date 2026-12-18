@@ -1,0 +1,10 @@
+data <- read.table("household_power_consumption.txt", header=TRUE, sep=";", na.strings="?")
+data$Date <- as.Date(data$Date, format="%d/%m/%Y")
+data <- data[data$Date >= "2007-02-01" & data$Date <= "2007-02-02", ]
+data$DateTime <- strptime(paste(data$Date, data$Time), "%Y-%m-%d %H:%M:%S")
+png("plot3.png", width=480, height=480)
+plot(data$DateTime, as.numeric(data$Sub_metering_1), type="l", xlab="", ylab="Energy sub metering")
+lines(data$DateTime, as.numeric(data$Sub_metering_2), col="red")
+lines(data$DateTime, as.numeric(data$Sub_metering_3), col="blue")
+legend("topright", c("Sub_metering_1","Sub_metering_2","Sub_metering_3"), lty=1, col=c("black","red","blue"))
+dev.off()
